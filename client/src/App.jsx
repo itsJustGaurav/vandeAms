@@ -191,11 +191,7 @@ function AppRoot() {
       <div className="app-shell">
         <Sidebar user={user} onSignOut={signOut} />
         <main className="main-area">
-          <Topbar
-            user={user}
-            theme={theme}
-            onThemeChange={toggleTheme}
-          />
+          <Topbar user={user} theme={theme} onThemeChange={toggleTheme} />
           <div className="page-wrap">
             <Routes>
               <Route path="/" element={<DashboardPage />} />
@@ -258,8 +254,12 @@ function AuthPage({ onAuthenticated, theme, onThemeChange }) {
       <button
         type="button"
         className="top-icon theme-toggle auth-theme-toggle"
-        title={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-        aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+        title={
+          theme === "dark" ? "Switch to light theme" : "Switch to dark theme"
+        }
+        aria-label={
+          theme === "dark" ? "Switch to light theme" : "Switch to dark theme"
+        }
         onClick={onThemeChange}
       >
         {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
@@ -335,11 +335,7 @@ function Sidebar({ user, onSignOut }) {
       <aside className={`sidebar ${mobileOpen ? "sidebar-open" : ""}`}>
         <div className="sidebar-brand">
           <div className="sidebar-logo-wrap">
-            <img
-              className="sidebar-logo"
-              src="/logo.png"
-              alt="Vande Digital"
-            />
+            <img className="sidebar-logo" src="/logo.png" alt="Vande Digital" />
           </div>
         </div>
         <div className="workspace-switch">
